@@ -7,13 +7,13 @@ import user from '@/public/user.png'
 import cart from '@/public/cart.png'
 import menu from '@/public/menu.png'
 import close from '@/public/close.png'
-import redirection from '@/public/redirect-arrow.png'
+import redirection from '@/public/redirect-arrow-black.png'
 import { useState } from 'react';
 
 export default function StaticHeader(){
   const [isOpen, setIsOpen] = useState<boolean>(false)
     return (
-      <section className="bg-[#efefef] grid grid-cols-2 w-full gap-[40vw] 2xl:gap-[80vw] overflow-hidden justify-between border-red-400 border-x border-7 rounded-xl h-30 lg:h-40">
+      <section className="bg-[#efefef] grid grid-cols-2 w-full gap-[40vw] 2xl:gap-[65vw] overflow-hidden justify-between border-red-400 border-x border-7 rounded-xl h-30 lg:h-40">
         <h1 className="flex items-center gap-10 w-[45vw]">
           <Link href="/">
             <Image
