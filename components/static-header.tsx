@@ -14,7 +14,9 @@ export default function StaticHeader(){
   const [isOpen, setIsOpen] = useState<boolean>(false)
 
     return (
-      <section className={` bg-[#efefef] grid grid-cols-2 w-full gap-[40vw] 2xl:gap-[65vw] overflow-hidden justify-between rounded-xl h-25 ${isOpen? "overflow-scroll": "overflow-hidden"}`}>
+      <section
+        className={` bg-[#efefef] w-screen grid grid-cols-2 gap-[40vw] 2xl:gap-[65vw] overflow-hidden justify-between rounded-xl h-25 ${isOpen ? "overflow-scroll" : "overflow-hidden"}`}
+      >
         <h1 className="flex items-center lg:gap-10 gap-5 w-[45vw]">
           <Link href="/">
             <Image
@@ -25,34 +27,39 @@ export default function StaticHeader(){
               className="text-white w-20 h-20 xl:w-30 xl:h-30 ml-5 bg-red-200 rounded-full p-2 "
             />
           </Link>
-          <Link href="/" className="text-black text-lg md:text-xl lg:text-2xl 2xl:text-3xl font-semibold font-serif">
+          <Link
+            href="/"
+            className="text-black text-lg md:text-xl lg:text-2xl 2xl:text-3xl font-semibold font-serif"
+          >
             FLORASEDE
           </Link>
         </h1>
         <div className="flex justify-center lg:gap-10 gap-5 items-center w-[30vw] 2xl:w-[10vw]">
-          <Link href="/profile" >
+          <Link href="/profile">
             <Image
               src={user}
               height={45}
               width={45}
               alt="user section"
-              className="p-3 border-black object-fill  hover:cursor-pointer hover:scale-125 duration-400"
+              className="
+               h-12 w-12 border-black object-fill  hover:cursor-pointer hover:scale-125 duration-400"
             />
           </Link>
-          <Link href="/cart" ><Image
-            src={cart}
-            height={30}
-            width={30}
-            alt="cart button"
-            className=" object-fill  hover:cursor-pointer hover:scale-125 duration-400"
-          />
+          <Link href="/cart">
+            <Image
+              src={cart}
+              height={30}
+              width={30}
+              alt="cart button"
+              className=" object-fill h-10 w-10 hover:cursor-pointer hover:scale-125 duration-400"
+            />
           </Link>
           <Image
             src={menu}
             height={30}
             width={30}
             alt="menu button"
-            className=" object-fill  hover:cursor-pointer hover:scale-125 duration-400"
+            className=" object-fill h-12 w-12 hover:cursor-pointer hover:scale-125 duration-400"
             onClick={() => setIsOpen(true)}
           />
         </div>
