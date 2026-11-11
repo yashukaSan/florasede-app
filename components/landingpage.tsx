@@ -315,7 +315,7 @@ export default function LandingPage() {
               />
             </div>
             <div className="grid gap-4">
-              <h3 className="grid lg:grid-cols-2 lg:justify-betwee justify-between items-center px-3 gap-3 pt-4">
+              <h3 className="grid md:grid-cols-2 justify-between items-center px-3 gap-3 pt-4">
                 <span className="md:text-xl text-md font-semibold ">{items.name}</span>
                 <span className="md:text-lg text-sm  text-right ">{items.price} </span>
               </h3>
@@ -343,7 +343,7 @@ export default function LandingPage() {
 // Main return
   return (
     <>
-      <section className="border-3 relative overflow-hidden h-[80vh] duration-500 ">
+      <section className="relative overflow-hidden h-[80vh] duration-500 ">
         <section className="z-0 relative ">
           {heroImages.map((item, ind) => (
             <Image
@@ -376,7 +376,7 @@ export default function LandingPage() {
         </section>
       </section>
       {/* Features section */}
-      <section className="grid border-3 grid-cols-2 lg:grid-cols-4 border-b lg:pb-10 lg:px-12 gap-y-3 items-center justify-center lg:mb-12 text-sm duration-500 py-6 ">
+      <section className="grid border-t grid-cols-2 lg:grid-cols-4 border-b lg:pb-10 lg:px-12 gap-y-3 items-center justify-center lg:mb-12 text-sm duration-500 py-6 ">
         {features.map((item, ind) => (
           <div
             key={item.alttext + ind}
@@ -396,28 +396,30 @@ export default function LandingPage() {
       {/* explore section */}
       <section
         id="explore"
-        className="grid border-b border-3 border-[rgb(102,112,107)] duration-500 "
+        className="grid border-b border-[rgb(102,112,107)] duration-500 "
       >
         <header className="flex justify-between pb-4">
           <div className=" grid grid-cols-2 md:pl-5 pl pb-4  ">
-            <p className=" md:text-lg text-sm text-[#888888] dark:text-[#eeeeee] font-semibold col-span-2 w-[80vw] lg:w-full uppercase py-2 ">
+            <p className=" md:text-lg text-sm text-head dark-text-[#eeeeee] font-semibold col-span-2 w-[80vw] lg:w-full uppercase py-2 ">
               the happy collection
             </p>
             <h1 className=" md:text-4xl text-lg text-[#fa0a0a] w-100 lg:w-160 ">
               Say it with Flowers
             </h1>
           </div>
-          <Link
-            href="/shop"
-            className="flex items-center pl-5 text-xs md:text-lg md:gap-5 gap-1 md:w-100 justify-start md:border-b-2 border-b border-3 mr-2"
-          >
-            Explore Flowers
-            <Image
-              src={redirectionB}
-              alt="redirection-arrow"
-              className="w-5 h-5 "
-            />
-          </Link>
+          <div className=" flex items-center pl-5 text-xs md:text-lg md:gap-5 gap-1 min-w-100 justify-start mr-2">
+            <Link
+              href="/shop"
+              className="flex border-b items-center pl-5 text-xs md:text-lg md:gap-5 gap-1 md:w-fit min- justify-start mr-2"
+            >
+              Explore Flowers
+              <Image
+                src={redirectionB}
+                alt="redirection-arrow"
+                className="w-5 h-5 hover:underline "
+              />
+            </Link>
+          </div>
         </header>
         <section className="grid grid-cols-2 gap-4 overflow-hidden ">
           <div className="grid lg:grid-cols-6 gap-2 px-5 pt-2 grid-cols-3 col-span-2 justify-around ">
@@ -447,7 +449,7 @@ export default function LandingPage() {
         </section>
       </section>
       {/* advantages */}
-      <section className="border-b border-3 grid grid-cols-2 md:gap-12.5 gap-1 px-10 py-21.25 justify-center items-center ">
+      <section className="border-b grid grid-cols-2 md:gap-12.5 gap-1 px-10 py-21.25 justify-center items-center ">
         <section className=" md:px-12 border-yellow-600 px-2 h-[80%] ">
           <p className="uppercase mb-3 font-manrope md:text-[11px] text-[8px] text-[rgb(103,112,107)] ">
             the bloomy way
@@ -531,7 +533,7 @@ export default function LandingPage() {
       </section>
 
       {/* lower login section */}
-      <section className="border-b border-3 bg-[rgb(219,225,222)] grid h-[75vh] py-22.5 px-10">
+      <section className="border-b border-3 bg-[rgb(219,225,222)] grid h-[75vh] max-h-100 py-22.5 px-10">
         <section className="mb-8.5 ">
           <p className="text-body md:text-[11px] text-sm uppercase font-manrope mb-4 ">
             little notes. Lovely people
@@ -540,8 +542,8 @@ export default function LandingPage() {
             Happiness looks good on you.
           </h2>
         </section>
-        <section className="py-8 flex justify-between w-full gap-0 items-center leading-4.5 ">
-          <p className="w-[75%] text-body md:text-[14px] text-sm font-manrope m-0 leading-[25.2px]  ">
+        <section className="py-8 flex justify-between w-full gap-0 items-center leading-4.5 border-t-[0.2px] ">
+          <p className="w-[75%] text-body md:text-[14px] text-sm font-manrope m-0 leading-[25.2px] ">
             We&apos;re just putting down roots. Be one of the first to send a
             little happy &#8213; and tel us how it went. Real people, real
             reviews, no made-up stars.
