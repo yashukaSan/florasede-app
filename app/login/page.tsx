@@ -5,8 +5,8 @@ export default function Page(){
     return (
       <>
         <section className="h-[80vh] bg-linear-to-b from-black via-[#65107c] to-black min-h-140 py-[15vh] ">
-          <p className="text-white text-xl " >Your little corner of bloomy</p>
-          <h1 className="text-red-300 text-2xl" >Welcome Back</h1>
+          <p className="text-white text-xl lg:text-3xl text-center " >Your little corner of bloomy</p>
+          <h1 className="text-red-300 text-2xl lg:text-4xl text-center mb-10 font-bold ">Welcome Back</h1>
           <form className="text-white grid grid-cols-2 gap-y-5 justify-center border-2 rounded-xl max-w-250 w-[55vw] m-auto p-15 text-left text-xl ">
             <label className=" ">Enter Email:</label>
             <input
