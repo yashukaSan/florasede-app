@@ -13,6 +13,15 @@ import { useState } from 'react';
 export default function StaticHeader(){
   const [isOpen, setIsOpen] = useState<boolean>(false)
 
+  function handleAccount(){
+    if(typeof window === 'undefined' || localStorage.getItem('isLoggedIn') !== null || !localStorage.getItem('isLoggedIn') !== false) return false;
+    
+    return true;
+  }
+
+  function handleCart(){
+    return;
+  }
     return (
       <section
         className={` bg-[#efefef] w-screen grid grid-cols-2 gap-[40vw] 2xl:gap-[65vw] overflow-hidden justify-between rounded-xl h-25 ${isOpen ? "overflow-scroll" : "overflow-hidden"}`}
@@ -35,7 +44,7 @@ export default function StaticHeader(){
           </Link>
         </h1>
         <div className="flex justify-center lg:gap-10 gap-5 items-center w-[30vw] 2xl:w-[10vw]">
-          <Link href="/profile">
+          <Link href={handleAccount() ? "/profile" : "/login"}>
             <Image
               src={user}
               height={45}
@@ -90,52 +99,60 @@ export default function StaticHeader(){
             </Link>
 
             <hr />
-            <div className=" items-center flex py-5 justify-between px-20 text-center hover:bg-red-700/30  hover:text-white ">
-              <p className="text-2xl">Out Atlier</p>
-              <Image
-                src={redirection}
-                height={30}
-                width={30}
-                alt="redirect to our arlier section"
-                className="hover:scale-125 animation duration-400"
-              />
-            </div>
+            <Link href="/" onClick={() => setIsOpen(false)}>
+              <div className=" items-center flex py-5 justify-between px-20 text-center hover:bg-red-700/30  hover:text-white ">
+                <p className="text-2xl">Out Atlier</p>
+                <Image
+                  src={redirection}
+                  height={30}
+                  width={30}
+                  alt="redirect to our arlier section"
+                  className="hover:scale-125 animation duration-400"
+                />
+              </div>
+            </Link>
 
             <hr />
-            <div className=" items-center flex py-5 justify-between px-20 text-center hover:bg-red-700/30  hover:text-white ">
-              <p className="text-2xl">Wedding & Events</p>
-              <Image
-                src={redirection}
-                height={30}
-                width={30}
-                alt="redirect to wedding and events section"
-                className="hover:scale-125 animation duration-400"
-              />
-            </div>
+            <Link href="/" onClick={() => setIsOpen(false)}>
+              <div className=" items-center flex py-5 justify-between px-20 text-center hover:bg-red-700/30  hover:text-white ">
+                <p className="text-2xl">Wedding & Events</p>
+                <Image
+                  src={redirection}
+                  height={30}
+                  width={30}
+                  alt="redirect to wedding and events section"
+                  className="hover:scale-125 animation duration-400"
+                />
+              </div>
+            </Link>
 
             <hr />
-            <div className=" items-center flex py-5 justify-between px-20 text-center hover:bg-red-700/30  hover:text-white ">
-              <p className="text-2xl">Flower Subscription</p>
-              <Image
-                src={redirection}
-                height={30}
-                width={30}
-                alt="redirect to subscription section"
-                className="hover:scale-125 animation duration-400"
-              />
-            </div>
+            <Link href="/" onClick={() => setIsOpen(false)}>
+              <div className=" items-center flex py-5 justify-between px-20 text-center hover:bg-red-700/30  hover:text-white ">
+                <p className="text-2xl">Flower Subscription</p>
+                <Image
+                  src={redirection}
+                  height={30}
+                  width={30}
+                  alt="redirect to subscription section"
+                  className="hover:scale-125 animation duration-400"
+                />
+              </div>
+            </Link>
 
             <hr />
-            <div className=" items-center py-5 flex justify-between px-20 text-center hover:bg-red-700/30  hover:text-white ">
-              <p className="text-2xl">Sign in / Create Account</p>
-              <Image
-                src={redirection}
-                height={30}
-                width={30}
-                alt="redirect to sign in / sign up section"
-                className="hover:scale-125 animation duration-400"
-              />
-            </div>
+            <Link href="/login" onClick={() => setIsOpen(false)}>
+              <div className=" items-center py-5 flex justify-between px-20 text-center hover:bg-red-700/30  hover:text-white ">
+                <p className="text-2xl">Sign in / Create Account</p>
+                <Image
+                  src={redirection}
+                  height={30}
+                  width={30}
+                  alt="redirect to sign in / sign up section"
+                  className="hover:scale-125 animation duration-400"
+                />
+              </div>
+            </Link>
           </section>
         )}
       </section>

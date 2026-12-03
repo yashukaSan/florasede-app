@@ -310,6 +310,7 @@ export default function LandingPage() {
               <Image
                 src={items.src}
                 alt="picture"
+                loading="eager"
                 className={`relative rounded-2xl duration-500 object-cover w-full md:h-96 h-48 overflow-hidden
                 ${hoverImgNum === items.id ? "scale-110" : "scale-100"}`}
               />

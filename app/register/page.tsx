@@ -303,6 +303,7 @@ export default function Page() {
         </form>
       )}
 
+{/* REQUIRED FEILD MISSING POPUP */}
       {nextPage && !(email || username) && (
         <div className="bg-linear-to-tr from-[#f8fafc] to-[#2f172a] via-[#5f57e7] py-[10vh] grid gap-2 ">
           <h1 className="">Please enter required fields</h1>
@@ -316,12 +317,12 @@ export default function Page() {
           </button>
         </div>
       )}
-
+{/* OTP CHECKING */}
       {nextPage && email && username && (
-        <form className=" min-h-50 h-[50vh] py-[15vh] bg-linear-to-tl from-red-400 to-blue-500 via-violet-500 text-center text-lg font-bold rounded-xl border border-[#ccc] ">
+        <form className=" flex flex-col justify-center gap-3 items-center min-h-50 h-[50vh] py-[15vh] bg-linear-to-tl from-red-400 to-blue-500 via-violet-500 text-center text-lg font-bold rounded-xl border border-[#ccc] ">
           <h2>Hey, {username}</h2>
           <h4>Check your email: {email}</h4>
-          <div className="border flex justify-center gap-1" >
+          <div className=" flex  justify-center gap-x-1" >
             {otp.map((digit, ind) => (
               <input
                 key={ind}
@@ -338,9 +339,11 @@ export default function Page() {
               />
             ))}
           </div>
-          <button className="w-[25vw] h-12.5 text-center text-lg font-bold rounded-xl border border-[#ccc] bg-violet-500 text-white ">
-            Confirm Code
-          </button>
+          <Link href="/dashboard" >
+            <button className="w-[25vw] h-12.5 text-center text-lg font-bold rounded-xl border border-[#ccc] bg-violet-500 text-white ">
+              Confirm Code
+            </button>
+          </Link>
         </form>
       )}
     </section>
