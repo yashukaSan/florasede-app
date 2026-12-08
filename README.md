@@ -72,6 +72,7 @@ npm run dev
 
 Then open **http://localhost:3000** in a browser.
 | Script | Purpose |
+| ------ | ------- |
 | npm run dev | Start the development server |
 | npm run build | Create a production build |
 | npm run start | Serve the production build |
